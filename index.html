@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Premium Product</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">MyBrand</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Product Image -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- EDIT: Change the product image URL below -->
+                <div class="hero-image">
+                    <img id="mainProductImage" src="https://via.placeholder.com/500x500?text=Your+Product+Photo" alt="Premium Product">
+                </div>
+                <div class="hero-text">
+                    <!-- EDIT: Change product name below -->
+                    <h1 id="productName">Premium Handmade Watch</h1>
+                    
+                    <!-- EDIT: Change product description below -->
+                    <p id="productDescription" class="product-description">
+                        Experience luxury and craftsmanship. Each piece is meticulously handcrafted with premium materials. 
+                        Perfect for collectors and enthusiasts who appreciate fine quality.
+                    </p>
+                    
+                    <!-- EDIT: Change price below -->
+                    <p class="price"><span id="productPrice">299.99</span> EUR</p>
+                    
+                    <button class="btn-order" onclick="scrollToContact()">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2>Product Gallery</h2>
+            <p class="section-subtitle">View more photos of our premium product</p>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- EDIT: Add more product photos by adding items below -->
+                <!-- Format: <div class="gallery-item"><img src="YOUR_IMAGE_URL" alt="Product photo"></div> -->
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x300?text=Product+Photo+1" alt="Product photo 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x300?text=Product+Photo+2" alt="Product photo 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x300?text=Product+Photo+3" alt="Product photo 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x300?text=Product+Photo+4" alt="Product photo 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Section -->
+    <section class="payment-section">
+        <div class="container">
+            <h2>Payment Methods</h2>
+            
+            <!-- Bitcoin Payment -->
+            <div class="payment-method">
+                <h3>Pay with Bitcoin</h3>
+                <p>Send exactly the amount to the address below. Transaction will be confirmed within 1-2 hours.</p>
+                
+                <!-- EDIT: Your Bitcoin wallet address is below -->
+                <div class="wallet-info">
+                    <p class="wallet-label">Bitcoin Wallet Address:</p>
+                    <p id="bitcoinAddress" class="wallet-address">bc1qzpkgwavs3h768rjtvkqza8mfwcvvtq8hs23ls0</p>
+                    <button class="btn-copy" onclick="copyToClipboard('bitcoinAddress')">Copy Address</button>
+                </div>
+                
+                <!-- QR Code for Bitcoin -->
+                <div class="qr-code">
+                    <p>Scan to send Bitcoin:</p>
+                    <!-- EDIT: Update QR code URL with your Bitcoin address (currently set to example address) -->
+                    <img id="bitcoinQR" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=bitcoin:bc1qzpkgwavs3h768rjtvkqza8mfwcvvtq8hs23ls0" alt="Bitcoin QR Code">
+                </div>
+            </div>
+
+            <!-- Bank Transfer Payment -->
+            <div class="payment-method">
+                <h3>Bank Transfer (IBAN)</h3>
+                <p>Transfer the exact amount to the account below. Please include your order in the reference.</p>
+                
+                <!-- EDIT: Your IBAN and account holder name are below -->
+                <div class="bank-info">
+                    <div class="info-row">
+                        <span class="info-label">Account Holder:</span>
+                        <!-- EDIT: Change account holder name here -->
+                        <span id="accountHolder" class="info-value">Your Name</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">IBAN:</span>
+                        <!-- EDIT: Your IBAN is here -->
+                        <span id="ibanAddress" class="info-value">FR7617238000010026909849080</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Currency:</span>
+                        <span class="info-value">EUR</span>
+                    </div>
+                    <button class="btn-copy" onclick="copyIBANInfo()">Copy IBAN Info</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About Us</h2>
+            <!-- EDIT: Change your about us text below -->
+            <p>
+                Welcome to our store! We are dedicated to providing premium quality products to discerning customers 
+                around the world. With years of experience in craftsmanship, we take pride in every detail of our work.
+            </p>
+            <p>
+                Our mission is to deliver excellence, innovation, and exceptional customer service. We believe in 
+                sustainable practices and ethical sourcing of materials. Thank you for supporting our business!
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <!-- EDIT: Add or modify FAQ items below -->
+            <div class="faq-item">
+                <h3 class="faq-question">How long does shipping take?</h3>
+                <p class="faq-answer">We ship worldwide. Standard delivery takes 7-14 business days. Express shipping available.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">What is your return policy?</h3>
+                <p class="faq-answer">We offer 30-day returns for unused products in original packaging. Return shipping is free.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Do you offer warranties?</h3>
+                <p class="faq-answer">Yes! All products come with a 1-year warranty against manufacturing defects.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Can I customize my order?</h3>
+                <p class="faq-answer">Customization options are available. Please mention your requirements in the contact form.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">How do I track my order?</h3>
+                <p class="faq-answer">You'll receive a tracking number via email once your order ships.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p class="section-subtitle">Have questions? Send us a message and we'll respond within 24 hours.</p>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+            <div id="formMessage" class="form-message"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 My Premium Product Store. All rights reserved.</p>
+            <p>Hosted on GitHub Pages</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
