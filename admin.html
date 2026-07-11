@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Premium Truffles</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <h1>Admin Login</h1>
+            <p>Secure Access Required</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="adminEmail">Email Address</label>
+                    <input type="email" id="adminEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <button type="submit" class="btn-login">Login</button>
+                <div id="loginMessage" class="message"></div>
+            </form>
+            <p class="back-link"><a href="index.html">← Back to Website</a></p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="dashboardScreen" class="dashboard-screen" style="display: none;">
+        <nav class="admin-navbar">
+            <div class="container">
+                <h2>Admin Dashboard</h2>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Product Settings -->
+                <section class="panel">
+                    <h2>📦 Product Settings</h2>
+                    <form id="productForm" onsubmit="handleProductUpdate(event)">
+                        <div class="form-group">
+                            <label for="productTitle">Product Title</label>
+                            <input type="text" id="productTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productDescription">Description</label>
+                            <textarea id="productDescription" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Price (€)</label>
+                            <input type="number" id="productPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="heroImage">Hero Image URL</label>
+                            <input type="url" id="heroImage" required>
+                            <small>Use a direct image URL (e.g., https://example.com/image.jpg)</small>
+                        </div>
+                        <button type="submit" class="btn-save">Save Product Info</button>
+                    </form>
+                    <div id="productMessage" class="message"></div>
+                </section>
+
+                <!-- Contact Messages -->
+                <section class="panel">
+                    <h2>💬 Contact Messages</h2>
+                    <div id="messagesList" class="messages-list">
+                        <p style="color: #999;">No messages yet</p>
+                    </div>
+                    <button class="btn-clear" onclick="clearMessages()" style="margin-top: 1rem; display: none;" id="clearBtn">Clear All Messages</button>
+                </section>
+
+                <!-- Security Settings -->
+                <section class="panel">
+                    <h2>🔐 Security Settings</h2>
+                    <div class="security-info">
+                        <p><strong>Logged in as:</strong> <span id="currentUser">-</span></p>
+                        <p><strong>Login time:</strong> <span id="loginTime">-</span></p>
+                    </div>
+                    <form id="passwordForm" onsubmit="handlePasswordChange(event)" style="margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" required>
+                            <small>Password must be at least 8 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn-save">Change Password</button>
+                    </form>
+                    <div id="passwordMessage" class="message"></div>
+                </section>
+
+                <!-- Payment Info -->
+                <section class="panel">
+                    <h2>💰 Payment Information</h2>
+                    <div class="payment-info">
+                        <div class="info-block">
+                            <h3>Bitcoin Wallet</h3>
+                            <p id="bitcoinInfo" class="payment-text">bc1qzpkgwavs3h768rjtvkqza8mfwcvvtq8hs23ls0</p>
+                            <small>This address is displayed on the website</small>
+                        </div>
+                        <div class="info-block">
+                            <h3>IBAN</h3>
+                            <p id="ibanInfo" class="payment-text">FR7617238000010026909849080</p>
+                            <small>This IBAN is displayed on the website</small>
+                        </div>
+                        <div class="info-block">
+                            <h3>Contact Email</h3>
+                            <p id="emailInfo" class="payment-text">daod2142@gmail.com</p>
+                            <small>Customer contact email</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Website Preview -->
+                <section class="panel">
+                    <h2>👁️ Quick Preview</h2>
+                    <div class="preview-box">
+                        <h3 id="previewTitle">-</h3>
+                        <p id="previewDesc" style="color: #666; font-size: 0.9rem;">-</p>
+                        <p style="font-weight: bold; font-size: 1.3rem;">€<span id="previewPrice">-</span></p>
+                    </div>
+                    <a href="index.html" class="btn-view" target="_blank">View Website</a>
+                </section>
+            </div>
+        </div>
+
+        <footer class="admin-footer">
+            <p>&copy; 2024 Admin Dashboard. All changes are saved locally.</p>
+        </footer>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
